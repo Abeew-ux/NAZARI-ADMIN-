@@ -8,7 +8,7 @@
    donc le navigateur installe la nouvelle version tout seul. */
 'use strict';
 
-const BUILD = 'c41523a57f';
+const BUILD = 'bd7f378889';
 const PREFIX = 'nz-team-';
 const CACHE = PREFIX + BUILD;
 const TITLE = 'Nazari Équipe';

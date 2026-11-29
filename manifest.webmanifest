@@ -4,7 +4,7 @@
   "description": "L'application des livreurs et de l'administrateur de Nazari Express : courses, commandes, équipe, messages.",
   "lang": "fr",
   "dir": "ltr",
-  "id": "/",
+  "id": "/NAZARI-ADMIN-/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
