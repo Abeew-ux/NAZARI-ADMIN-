@@ -22,7 +22,7 @@
   const dlView = () => {
     const c = counts();
     const chip = (v, t, n) => html`<button type="button" class="fchip${DL.scope === v ? ' on' : ''}" data-act="dl-scope" data-v="${v}">${t}${n ? ' (' + n + ')' : ''}</button>`;
-    const emptyMsg = { available: ['À prendre', 'Aucune course à prendre', 'Les nouvelles courses validées apparaissent ici.'], mine: ['Mes courses', 'Aucune course en cours', 'Prenez une course dans l\'onglet « À prendre ».'], done: ['Livrées', 'Aucune livraison terminée', 'Vos dernières livraisons apparaîtront ici.'] }[DL.scope];
+    const emptyMsg = { available: ['À prendre', 'Aucune course à prendre', 'Les nouvelles commandes apparaissent ici dès qu\'elles arrivent.'], mine: ['Mes courses', 'Aucune course en cours', 'Prenez une course dans l\'onglet « À prendre ».'], done: ['Livrées', 'Aucune livraison terminée', 'Vos dernières livraisons apparaîtront ici.'] }[DL.scope];
     return html`<div class="filters">${chip('available', 'À prendre', c.available)}${chip('mine', 'Mes courses', c.mine)}${chip('done', 'Livrées')}</div>
       ${DL.items.length ? DL.items.map(dlCard) : empty('truck', emptyMsg[1], emptyMsg[2])}`;
   };
@@ -67,7 +67,7 @@
     const o = r.order, me = NZ.user();
     const s = SERVICE[o.service] || SERVICE.parcel;
     const mine = !!(o.driver && o.driver.id === me.id);
-    const free = !o.driver && ['accepted', 'preparing'].includes(o.status);
+    const free = !o.driver && (['accepted', 'preparing'].includes(o.status) || (o.status === 'received' && !o.quote));      // une commande qui vient d'arriver se prend tout de suite (hors devis)
     const dims = o.dims ? [o.dims.l, o.dims.w, o.dims.h].filter(Boolean).join(' × ') + ' cm' : '';
     const wa = 'Bonjour, je suis le livreur ' + NZ.company().name + ' pour la commande ' + o.code + '.';
     // tant que la course n'est pas la sienne (ou une fois terminée), le livreur ne voit que les quartiers

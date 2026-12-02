@@ -18,12 +18,14 @@
     const first = String((NZ.user() && NZ.user().name) || '').trim().split(/\s+/)[0];
     const nNew = open.received || 0, nRoad = open.in_delivery || 0, nChat = NZ.chatUnread || 0;
     const nFree = (NZ.me && NZ.me.counts && NZ.me.counts.available) || 0;
+    const nTaxi = (NZ.me && NZ.me.counts && NZ.me.counts.taxi_todo) || 0;
     return html`<div class="ah">
       <h1 class="ah-hello">Bonjour${first ? ' ' + first : ''}</h1>
       <p class="ah-sub">Voici où en est ${NZ.company().name}.</p>
       ${bigCard('g', '#/admin/orders?s=received', 'box', 'Nouvelles commandes', nNew ? 'à valider' : 'Rien à valider', nNew, 'ah-new')}
       ${bigCard('b', '#/admin/chats', 'chat', 'Discussions', nChat ? 'à répondre' : 'Aucun message en attente', nChat, 'ah-chat')}
       ${bigCard('o', '#/admin/orders?s=in_delivery', 'truck', 'En livraison', nRoad ? 'en route chez les clients' : 'Aucune livraison en route', nRoad, 'ah-road')}
+      ${bigCard('v', '#/admin/taxi', 'car', 'Taxi', nTaxi ? 'paiement' + plural(nTaxi, '', 's') + ' à vérifier' : 'Rien à vérifier', nTaxi, 'ah-taxi')}
       ${nFree ? html`<a class="ah-free" href="#/admin/orders?s=accepted" data-vid="ah-free">${ic('clock', 20)}<span><b>${nFree} commande${plural(nFree, '', 's')} validée${plural(nFree, '', 's')}</b> en attente d'un livreur</span>${ic('chev', 18)}</a>` : ''}
       <div class="ah-row">${btn({ label: 'Toutes les commandes', kind: 'ghost', href: '#/admin/orders?s=', icon: 'list' })}${btn({ label: 'Passer une commande', kind: 'ghost', href: '#/new', icon: 'plus' })}</div>
       <a class="ah-today" href="#/admin/stats" data-vid="ah-today"><span>Aujourd'hui</span><span><b>${fnum(t.orders || 0)}</b> commande${plural(t.orders || 0, '', 's')} · <b>${fnum(t.delivered || 0)}</b> livrée${plural(t.delivered || 0, '', 's')} · <b>${fcfa(t.revenue || 0)}</b></span>${ic('chev', 18)}</a>
@@ -283,10 +285,12 @@
     ctx.shell({ title: 'Plus', tab: 'more', skeleton: false });
     await NZ.refreshMe();
     const unread = (NZ.me && NZ.me.unread) || 0;
+    const nTaxi = (NZ.me && NZ.me.counts && NZ.me.counts.taxi_todo) || 0;
     ctx.main(html`<div class="mt-wrap">
       <div class="h-sec" style="margin-top:2px">Chaque jour</div>
       <div class="mt-grid">
         ${tile('#/admin/stats', 'chart', 'Mes chiffres', 'Commandes et argent', '', 'mt-stats')}
+        ${tile('#/admin/taxi', 'car', 'Taxi', nTaxi ? nTaxi + ' à vérifier' : 'Reçus et tickets', 't2', 'mt-taxi', nTaxi)}
         ${tile('#/new', 'plus', 'Passer une commande', 'Pour un client', 't2', 'mt-new')}
         ${tile('#/admin/announce', 'mega', 'Annonces', 'Un message à tous', 't1', 'mt-announce')}
         ${tile('#/messages', 'bell', 'Notifications', unread ? unread + ' non lue' + plural(unread, '', 's') : 'Rien de nouveau', 't3', 'mt-notif')}
@@ -297,6 +301,7 @@
         ${tile('#/admin/zones', 'map', 'Quartiers', 'Zones et suppléments', 't1', 'mt-zones')}
         ${tile('#/admin/places', 'pin', 'Repères sur la carte', 'Entreprises et lieux', 't3', 'mt-places')}
         ${tile('#/admin/partners', 'bus', 'Agences et pharmacies', 'La liste des clients', 't2', 'mt-partners')}
+        ${tile('#/admin/taxis', 'car', 'Taxis et paiement', 'Prix et numéros', 't1', 'mt-taxis')}
         ${tile('#/admin/push', 'bell', 'Alertes du téléphone', 'Message du jour', 't3', 'mt-push')}
       </div>
       <div class="h-sec">Équipe</div>

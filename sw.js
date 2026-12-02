@@ -8,11 +8,11 @@
    donc le navigateur installe la nouvelle version tout seul. */
 'use strict';
 
-const BUILD = 'bd7f378889';
+const BUILD = '7556aeccb8';
 const PREFIX = 'nz-team-';
 const CACHE = PREFIX + BUILD;
 const TITLE = 'Nazari Équipe';
-const CORE = ["admin.js", "admin2.js", "app.css", "boot.js", "chat.js", "core.js", "driver.js", "index.html", "kit.js", "manifest.webmanifest", "map.js", "places.js", "push.js", "shared.js", "simple.css", "simple.js", "sites.js", "track.js", "ui.js", "views-a.js"];      // indispensables : si l'un manque, l'installation échoue (l'ancienne version reste en place)
+const CORE = ["admin.js", "admin2.js", "admin3.js", "app.css", "boot.js", "chat.js", "core.js", "driver.js", "index.html", "kit.js", "manifest.webmanifest", "map.js", "places.js", "push.js", "shared.js", "simple.css", "simple.js", "sites.js", "taxi.css", "track.js", "ui.js", "views-a.js"];      // indispensables : si l'un manque, l'installation échoue (l'ancienne version reste en place)
 const EXTRA = ["badge-96.png", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "logo-nazari.webp"];    // images : au mieux
 const SCOPE = self.registration.scope;
 const HOME = new URL('./', SCOPE).pathname;
